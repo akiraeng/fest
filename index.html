@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Fest Form">
+<meta property="og:description" content="Tap to open the form">
+<title>Fest Form</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px 16px">
+<p id="msg">Opening form…</p>
+<a id="btn" style="display:inline-block;padding:14px 24px;background:#1a73e8;color:#fff;border-radius:8px;text-decoration:none">Open form</a>
+<script>
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScCOlmGqXGkvo6we1fKeC85VMcvKGltWwgPkrT0M1suJkz_eQ/viewform";
+const ua = navigator.userAgent;
+const inApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua);
+const btn = document.getElementById("btn");
+const msg = document.getElementById("msg");
+btn.href = FORM;
+
+if (!inApp) {
+  location.replace(FORM);
+} else if (/Android/i.test(ua)) {
+  btn.href = "intent://" + FORM.replace("https://", "") +
+    "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+    encodeURIComponent(FORM) + ";end";
+  msg.textContent = "Tap below to open in Chrome";
+  location.href = btn.href;
+} else {
+  btn.href = FORM.replace("https://", "x-safari-https://");
+  msg.innerHTML = "Tap below. If nothing happens, tap <b>⋯</b> and choose <b>Open in external browser</b>.";
+}
+</script>
+</body>
+</html>
